@@ -1,0 +1,6 @@
+# Yanlis pozitifler (incelendi 2026-12-23):
+# - tests/test_lifecycle.py: test icinde kullanilan sahte parola degeri
+# - browser-extension/manifest.json: Chrome eklenti kimligi icin acik anahtar (gizli degil)
+026702dc8cfa7ecf515401f6511619fe638348b2:tests/test_lifecycle.py:generic-api-key:65
+026702dc8cfa7ecf515401f6511619fe638348b2:tests/test_lifecycle.py:generic-api-key:72
+e50361ca2cb981d2ea5651e20323cc0ecf4161a7:browser-extension/manifest.json:generic-api-key:8
