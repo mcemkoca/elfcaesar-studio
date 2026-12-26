@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import tkinter.font as tkfont
+import logging
+
+from elfcaesar.ancient_fonts import load_ancient_fonts
 
 # Obsidiyen / amber / camgöbeği kimlik — 6.5 rafine paleti
 BG = "#070c13"
@@ -43,6 +46,12 @@ def _pick(available: set[str], *names: str) -> str | None:
 
 
 def init_fonts(root) -> dict[str, tuple]:
+    loaded_ancient = load_ancient_fonts(root)
+    if loaded_ancient:
+        logging.getLogger(__name__).info(
+            "Ekli alfabe fontları yükleniyor: %s",
+            ", ".join(sorted(loaded_ancient)),
+        )
     available = set(tkfont.families(root))
     regular = _pick(available, "Segoe UI", "Inter", "Noto Sans", "DejaVu Sans") or "TkDefaultFont"
     semibold = _pick(available, "Segoe UI Semibold")
