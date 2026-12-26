@@ -195,6 +195,29 @@ Windows üzerinde Python 3.11+ ve Tcl/Tk gerekir:
 Sürükle-bırak için (isteğe bağlı): `py -3 -m pip install -r requirements-optional.txt`
 Ardından `run.bat` ile başlatılabilir.
 
+## Eski alfabe fontları
+
+Alfabe Laboratuvarı, internet bağlantısı gerektirmeden aşağıdaki Google Fonts / OFL lisanslı Noto Sans
+yazı tiplerini `assets/fonts/noto/` altında kullanır:
+
+| Alfabe | Noto Sans font ailesi |
+|---|---|
+| Futhark | Noto Sans Runic |
+| Futhorc | Noto Sans Runic |
+| Göktürk | Noto Sans Old Turkic |
+| Macar Rovás | Noto Sans Old Hungarian |
+| Etrüsk | Noto Sans Old Italic |
+| Fenike | Noto Sans Phoenician |
+| Ogham | Noto Sans Ogham |
+| Güney Arap | Noto Sans Old South Arabian |
+| Tifinagh | Noto Sans Tifinagh |
+
+Font dosyaları eksik veya yüklenemezse uygulama çökmez; alfabe önizlemesi güvenli Tk varsayılan
+yazı tipine düşer. Her font dosyasına ait OFL lisans metni `OFL-Noto...txt` dosyası olarak bulunur.
+Ortak merkez eşleme `elfcaesar/ancient_fonts.py` içindedir.
+PyInstaller paket tanımı `assets/` dizinini olduğu gibi dağıtım içine aldığından bu fontlar ve lisans
+dosyaları çevrimdışı çalışan paket içinde bulunur.
+
 ## Test
 `py -3 -m pytest -q` — motor ve arayüz modeli testleri.
 Pencere açan arayüz testleri isteğe bağlıdır: `set ELFCAESAR_GUI_TESTS=1` ardından `py -3 -m pytest -q`.
