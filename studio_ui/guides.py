@@ -324,7 +324,10 @@ CHAPTERS = [
         "steps": ["Bir harfe tıkla: büyük/küçük biçimi, sırası ve Elf tokenı görünür.",
                   "Kaydırma önizlemesi harfin her kaydırmada neye dönüştüğünü gösterir."],
         "tips": [],
-        "sections": {"HARF İNCELEME": {"text": "Seçili harfin token ve kaydırma önizlemesi."}},
+        "sections": {
+            "ESKİ ALFABE YAZILARI": {"text": "Futhark, Futhorc, Göktürk, Macar Rovás, Etrüsk, Fenike, Ogham, Güney Arap ve Tifinagh için çevrimdışı Noto Sans önizlemeleri."},
+            "HARF İNCELEME": {"text": "Seçili harfin token ve kaydırma önizlemesi."},
+        },
     },
     {
         "key": "history", "title": "İşlem Geçmişi", "icon": "history",

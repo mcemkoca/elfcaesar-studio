@@ -18,6 +18,7 @@ from elfcaesar.engine import (
     LETTER_TO_TOKEN, ElfFormatError,
 )
 from elfcaesar.alphabet import ALPHABET
+from elfcaesar.ancient_fonts import ANCIENT_ALPHABET_FONT_MAP, get_alphabet_font
 from elfcaesar.secure import encrypt_file, decrypt_file, encrypt_message, decrypt_message, generate_passphrase
 from elfcaesar.identity import create_identity, load_identity, import_contact, export_contact, encrypt_for_contact, decrypt_from_contact
 
@@ -1613,6 +1614,37 @@ class Studio(PasswordsMixin, BadgeMixin, GuideMixin, ToolboxMixin, ProMixin, Bri
         self._page_intro("06 / REFERENCE", "Türkçe alfabe ve Elf token eşleşmeleri",
                          "29 harfin her biri iki harfli bir Elf token'ına eşlenir. Bir harfe tıkla; seçili kaydırma değeriyle "
                          "nereye taşındığını gör.", AMBER, f"{len(ALPHABET)} HARF", "alphabet")
+        ancient = self._card(self.content, "ESKİ ALFABE YAZILARI", "NOTO SANS · ÇEVRİMDIŞI FONT", "spark")
+        ancient.pack(fill="x", pady=(0, 12))
+        selector = tk.Frame(ancient, bg=PANEL)
+        selector.pack(fill="x", padx=16, pady=(8, 8))
+        preview = tk.Label(selector, text="", bg=PANEL, fg=FG_2, font=F["body"], anchor="w")
+        preview.grid(row=0, column=0, columnspan=2, sticky="ew", padx=(0, 8), pady=(0, 8))
+        selector.columnconfigure(1, weight=1)
+
+        self.ancient_preview = preview
+        self.ancient_active = None
+        self.ancient_buttons = {}
+        for index, (name, item) in enumerate(ANCIENT_ALPHABET_FONT_MAP.items()):
+            row, column = divmod(index, 3)
+            button = tk.Frame(selector, bg=PANEL, highlightthickness=1, highlightbackground=LINE, cursor="hand2")
+            button.grid(row=row + 1, column=column, sticky="ew", padx=(0, 8), pady=(0, 8))
+            selector.columnconfigure(column, weight=1)
+            label = tk.Label(button, text=name, bg=PANEL, fg=FG, font=F["small"], anchor="w")
+            label.pack(fill="x", padx=8, pady=(6, 1))
+            family = get_alphabet_font(name)
+            glyph = tk.Label(button, text=item["sample"], bg=PANEL, fg=AMBER,
+                             font=(family, 19), anchor="w")
+            glyph.pack(fill="x", padx=8, pady=(0, 6))
+            self.ancient_buttons[name] = button
+            for widget in (button, label, glyph):
+                widget.bind("<Button-1>", lambda _e, n=name: self._select_ancient_alphabet(n))
+                widget.bind("<Enter>", lambda _e, b=button: b.configure(highlightbackground=CYAN)
+                            if b is not getattr(self, "ancient_active", None) else None)
+                widget.bind("<Leave>", lambda _e, b=button: b.configure(highlightbackground=LINE)
+                            if b is not getattr(self, "ancient_active", None) else None)
+        self._select_ancient_alphabet("Futhark")
+
         detail = self._card(self.content, "HARF İNCELEME", "KAYDIRMA ÖNİZLEMESİ", "spark")
         detail.pack(fill="x", pady=(0, 12))
         self._shift_control(detail, "Bu değer Kodlama ve Çözme ekranlarıyla paylaşılır.")
@@ -1639,6 +1671,23 @@ class Studio(PasswordsMixin, BadgeMixin, GuideMixin, ToolboxMixin, ProMixin, Bri
         trace = self.shift.trace_add("write", lambda *_a: self._alpha_select(getattr(self, "_alpha_index", 0), quiet=True))
         grid.bind("<Destroy>", lambda _e: self._untrace(trace))
         self._alpha_select(0, quiet=True)
+
+    def _select_ancient_alphabet(self, name):
+        if not hasattr(self, "ancient_preview") or not self.ancient_preview.winfo_exists():
+            return
+        if getattr(self, "ancient_active", None) is not None:
+            self.ancient_active.configure(highlightbackground=LINE)
+        button = self.ancient_buttons[name]
+        button.configure(highlightbackground=AMBER)
+        self.ancient_active = button
+        item = ANCIENT_ALPHABET_FONT_MAP[name]
+        family = get_alphabet_font(name)
+        loaded = family != "TkDefaultFont"
+        state = "font dosyasından yüklendi" if loaded else "güvenli fallback aktif"
+        self.ancient_preview.configure(
+            text=f"{name}  ·  {item['family']}  ·  {state}",
+            font=(family, 10),
+        )
 
     def _alpha_select(self, idx, quiet=False):
         if not hasattr(self, "alpha_detail") or not self.alpha_detail.winfo_exists():
